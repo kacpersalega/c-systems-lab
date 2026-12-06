@@ -1,0 +1,7 @@
+*.o
+*.out
+*.exe
+app
+app_vg
+vgcore.*
+core
