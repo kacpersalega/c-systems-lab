@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdbool.h>
+#include <stdint.h>
 
 size_t my_strlen(char *s)
 {
@@ -9,24 +10,6 @@ size_t my_strlen(char *s)
         s++;
     }
     return (s - p);
-}
-
-bool my_strcmp(const char *a, const char *b)
-{
-
-    while (*a != '\0')
-    {
-        if ((*b != '\0') && (*a == *b))
-        {
-            a++;
-            b++;
-        }
-        else
-        {
-            return false;
-        }
-    }
-    return true;
 }
 
 void pyramid(int rows)
@@ -46,12 +29,38 @@ void pyramid(int rows)
     }
 
 }
+
+int my_strcmp(const char *a, const char *b)
+{
+    while ((*a != '\0') && (*b != '\0') && (*a == *b))
+    {
+        a++;
+        b++;
+    }
+
+    return (uint8_t)*a - (int8_t)*b;
+}
+
+void my_strrev(char *s)
+{
+    char *b = s;
+    char *e = s + my_strlen(s) - 1;
+    while (b < e)
+    {
+        char tmp = *b;
+        *b = *e;
+        *e = tmp;
+        b++;
+        e--;
+    }
+}
+
 int main(void)
 {
-    char s[] = "hello";
-    char t[] = "hallo";
-    printf("s has: %ld letters.\n", my_strlen(s));
-    printf("s and t are equal? %d\n", my_strcmp(s,t));
-
-    pyramid(5);
+    char str1[] = "abd";
+    char str2[] = "abc";
+    printf("s and t are equal? %d\n", my_strcmp(str1,str2));
+    printf("strlen: %d\n", my_strlen(str1));
+    my_strrev(str1);
+    printf("%s\n", str1);
 }
